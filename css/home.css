@@ -1,0 +1,261 @@
+/* css/home.css */
+
+/* Add this at the top of your CSS */
+/* @font-face {
+    font-family: 'Kh BL LazySmooth';
+    src: url('/fonts/Kh BL LazySmooth Regular.ttf') format('truetype');
+    font-weight: normal;
+    font-style: normal;
+} */
+
+/* Example body styles */
+/*
+body {
+    font-family: 'Roboto', sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: white;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+*/
+
+/*
+body {
+    font-family: sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: white;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+*/
+
+
+.dangrek-regular {
+    font-family: "Dangrek", sans-serif;
+    font-weight: 400;
+    font-style: normal;
+  }
+
+:root {
+  --brand-font: "Kantumruy Pro", sans-serif;
+  --brand-color: black;
+}
+
+
+  
+
+header {
+    display: flex;
+    align-items: center;
+    padding: 20px;
+    border-bottom: 1px solid #ddd;
+}
+
+.logo img {
+    height: 80px;
+    margin-right: 20px;
+}
+
+.brand-name {
+    font-family: var(--brand-font);
+    font-size: 2.5em;
+    font-weight: 600;
+}
+
+.display-user-name {
+    font-family: 'Dangrek', sans-serif;
+    font-size: 2em;
+    font-weight: normal;
+    color: #007bff;
+    right: 20px;
+    align-items: center;
+    display: flex;
+    margin-left: auto;
+    /* justify-content: flex-end; */
+    /* position: fixed; */
+}
+
+#profile-icon{
+    color: #FFA500;
+    padding-right: 10px;
+}
+
+
+.title {
+    display: flex;
+    justify-content: center; /* Centers horizontally */
+    align-items: flex-start; /* Aligns to the top */
+    padding-top: 30px;
+    width: 100%; /* Ensures it takes up full width */
+}
+
+#attendanceTitle {
+    font-family: 'Dangrek', sans-serif;
+    font-size: 2.5em;
+    font-weight: bold;
+    color: #FFA500;
+    text-align: center; /* Ensures text is centered horizontally */
+}
+
+main {
+    flex-grow: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+
+
+
+.feature-container {
+    display: flex;
+    justify-content: center;
+    gap: 50px;
+    flex-wrap: wrap; /* Allows the items to wrap to the next line */
+    padding-bottom: 50px;
+}
+
+.feature-container > div {
+    width: calc(50% - 50px); /* Ensures 2 items per row, minus the gap */
+    box-sizing: border-box; /* Includes the gap in the width calculation */
+}
+
+
+.feature {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    border: 1px solid #ccc;
+    padding: 30px;
+    border-radius: 10px;
+    width: 200px;
+    text-align: center;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.feature i {
+    font-size: 3em;
+    margin-bottom: 10px;
+    color: #007bff;
+}
+
+.feature p {
+    margin: 0;
+    font-size: 1.2em;
+}
+
+.feature a {
+    text-decoration: none;
+    color: inherit;
+}
+
+footer {
+    padding: 20px;
+    width: 90%;
+    bottom: 0;
+    position: fixed;
+    left: 0;
+    /* margin-right: 20px; */
+    display: flex;
+    justify-content: flex-end;
+    border-top: 1px solid #ddd;
+    margin-right: 20px;
+}
+
+.faculty-info {
+    display: flex;
+    /* justify-content: flex-end; */
+}
+
+.faculty-box {
+    /* position: flex; */
+    /* right: 20px;
+    bottom: 20px; */
+    border: 1px solid rgba(0, 0, 0, 0.2);
+    padding: 10px;
+    border-radius: 5px;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    /* margin-left: auto; */
+}
+
+.faculty-box p {
+    margin-right: 10px;
+}
+
+.faculty-box i {
+    font-size: 1.2em;
+}
+
+/* Responsive Styles */
+@media (max-width: 768px) {
+    .feature-container {
+        flex-direction: column; /* Stack the boxes vertically */
+        align-items: center;
+        justify-content: center;
+        gap: 20px;
+        width: 800px;
+    }
+    .feature {
+        display: flex;
+        flex-direction: row;
+        /* align-items: flex-start; */
+        justify-content: flex;
+        border: 1px solid #ccc;
+        gap: 10px;
+        padding: 30px;
+        border-radius: 10px;
+        width: 100px;
+        max-width: 600px;
+        text-align: center;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    }
+
+    .brand-name{
+        font-size: 28px;
+        font-weight: 700;
+    }
+
+    .logo  img{
+        height: 60px;
+    }
+
+
+    
+    /* .display-user-name {
+        visibility: hidden;
+        font-family: 'Dangrek', sans-serif;
+        font-size: 1.5em;
+        font-weight: normal;
+        color: #007bff;
+        right: 20px;
+        align-items: center;
+        display: flex;
+        /* position: fixed; */
+    /* } */ */
+
+      .display-user-name {
+        position: fixed;  /* moves it out of header flow */
+        top: 10px;
+        right: 20px;
+        display: flex;    /* show it */
+    }
+
+    header .display-user-name {
+        display: none;    /* hides the "inside-header" version */
+    }
+
+    .feature{
+        width: 800px;
+    }
+
+    .feature-container > div {
+        width: calc(60% - 50px); /* Ensures 2 items per row, minus the gap */
+        box-sizing: border-box; /* Includes the gap in the width calculation */
+    }
+}

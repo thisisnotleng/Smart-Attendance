@@ -1,0 +1,222 @@
+/* removeStudent.css */
+
+/* Header styles */
+header {
+    display: flex;
+    align-items: center;
+    padding: 20px;
+    border-bottom: 1px solid #ddd;
+}
+
+:root {
+  --brand-font: "Kantumruy Pro", sans-serif;
+  --brand-color: black;
+}
+
+.logo img {
+    height: 80px;
+    margin-right: 20px;
+}
+
+.brand-name {
+    font-family: var(--brand-font);
+    font-size: 2.5em;
+    font-weight: 600;
+}
+
+#removeStudentTitle {
+    font-family: 'Staatliches', sans-serif;
+    font-size: 2.5em;
+    font-style: bold;
+    font-weight: normal;
+}
+
+/* Body styles */
+body {
+    margin: 0;
+    background-color: white;
+    font-family: sans-serif;
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+}
+
+/* Main content area */
+main {
+    flex-grow: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+/* Form container styles */
+.form-container {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 30px;
+    background-color: #f9f9f9;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    width: 80%;
+    max-width: 600px;
+}
+
+.form-container h2 {
+    font-size: 2em;
+    font-weight: bold;
+    margin-bottom: 20px;
+}
+
+.input-group {
+    margin-bottom: 15px;
+    width: 100%;
+}
+
+.input-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 1.2em;
+    color: #333;
+}
+
+.input-group input,
+.input-group select {
+    /* width: 100%; */
+    padding: 10px;
+    font-size: 1em;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    box-sizing: border-box;
+}
+
+#studentId, #courseSelect{
+    width: 100%;
+}
+
+.input-group button {
+    padding: 10px 20px;
+    font-size: 1.2em;
+    background-color: red;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    width: 100%;
+}
+
+.input-group button:hover {
+    background-color: #FF474C;
+}
+
+/* 
+.fixed-remove-from-class{
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+} */
+
+
+
+/* Footer styles */
+footer {
+    padding: 20px;
+    display: flex;
+    justify-content: flex-end;
+    border-top: 1px solid #ddd;
+}
+
+.faculty-info {
+    display: flex;
+    justify-content: flex-end;
+}
+
+.faculty-box {
+    border: 1px solid rgba(0, 0, 0, 0.2);
+    padding: 10px;
+    border-radius: 5px;
+    display: flex;
+    align-items: center;
+}
+
+.faculty-box p {
+    margin-right: 10px;
+}
+
+.faculty-box i {
+    font-size: 1.2em;
+}
+
+/* Find Student Button */
+#findStudent {
+    background-color: #007bff;
+    margin-top: 15px;
+    border-radius: 5px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px 20px;
+    font-size: 1em;
+}
+
+#findStudent:hover {
+    background-color: #ADD8E6;
+}
+
+/* Checkbox section */
+.selection-options {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    /* margin-bottom: 15px; */
+}
+
+.selection-options label {
+    font-size: 1em;
+    margin-bottom: 5px;
+    cursor: pointer;
+}
+
+.selection-options input[type="radio"] {
+    margin-right: 10px;
+}
+
+
+#actionSelection.input-group{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.fixed-remove-from-class{
+    display: flex;
+    justify-content: flex-start;
+    align-items: flex-start;
+    width: 100%;
+    gap: 10px;
+}
+
+.fixed-remove-from-school{
+    display: flex;
+    justify-content: flex-start;
+    align-items: flex-start;
+    width: 100%;
+    gap: 10px;
+}
+
+
+@media (max-width: 768px) {
+    .brand-name{
+        font-size: 28px;
+        font-weight: 700;
+    }
+
+    .logo{
+        height: 60px;
+    }
+}
+

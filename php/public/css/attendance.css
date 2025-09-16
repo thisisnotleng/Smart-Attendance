@@ -1,0 +1,586 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing: border-box;
+    --fontsize:.8rem;/*for screen less than 600*/
+    --gap:.3rem;
+    --padding:.4rem;
+    transition: all 600ms;
+}
+
+
+
+/* Add this at the top of your CSS */
+/* @font-face {
+    font-family: 'Kh BL LazySmooth';
+    src: url('/fonts/Kh\ BL\ LazySmooth\ Regular.ttf') format('truetype');
+    font-weight: normal;
+    font-style: normal;
+} */
+
+
+.roboto-condensed {
+    font-family: "Roboto Condensed", sans-serif;
+    font-optical-sizing: auto;
+    font-style: normal;
+  }
+
+
+:root {
+  --brand-font: "Kantumruy Pro", sans-serif;
+  --brand-color: black;
+}
+
+.dangrek-regular {
+    font-family: "Dangrek", sans-serif;
+    font-weight: 400;
+    font-style: normal;
+  }
+
+
+
+body{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+.page
+{    
+    width:min(1920px,95%);
+    display:grid;
+    grid-template-columns: 1fr;
+    grid-template-areas: 
+    "header-area"
+    "session-area"
+    "classlist-area"
+    "classdetails-area"
+    "studentlist-area"
+    ;
+    padding-top:calc(var(--padding)*8);
+    padding-bottom:calc(var(--padding)*8);
+    /* border-bottom:solid black 1px; */
+    animation:fadein 700ms linear;
+}
+@keyframes fadein {
+    0%{opacity: 0;}
+    100%{opacity: 1;}
+}
+/* .header-area
+{
+   grid-area: header-area; 
+   display:grid;
+   grid-template-columns: 1fr 1fr;
+   grid-template-areas: "logo-area logout-area";
+   /*border:solid 1px black;temporary,just to view*/
+   gap:var(--gap);
+   padding:var(--padding);
+   border-bottom:solid 1px rgb(175, 175, 175);
+} */
+
+.header-area{
+    display: flex;
+    flex-direction: column;
+    /* gap: var(--gap);
+    padding: var(--padding); */
+    border-bottom: solid 1px rgb(175, 175, 175);
+}
+
+.branding-area{
+    display: flex;
+    flex-direction: row;
+    justify-content: start;
+    /* gap: var(--gap);
+    padding: var(--padding); */
+}
+
+.logo img {
+    height: 80px;
+    margin-right: 20px;
+}
+
+.brand-name {
+    font-family: var(--brand-font);
+    margin-top: 20px;
+    font-size: 2.5em;
+    font-weight: 600;
+}
+
+.logo-area
+{
+    grid-area: logo-area;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-top: 20px;
+    margin-bottom: 10px;
+}
+
+#header_id {
+    font-family: var(--brand-font);
+    font-size: 24px; /* Set the font size */
+    font-style: normal;
+    color: #3498db; /* Change the text color */
+    text-align: center; /* Align the text to the center */
+    padding: 10px; /* Add some padding around the text */
+    background-color: white; /* Set a background color */
+    border-radius: 5px; /* Add rounded corners */
+  }
+  
+.logout-area
+{
+    grid-area: logout-area;
+    display: flex;
+    justify-content: end;
+    align-items: center;
+}
+
+
+.session-area
+{
+   grid-area: session-area; 
+   display:grid;
+   grid-template-columns: 1fr;
+   grid-template-rows: .5fr 1fr;
+   grid-template-areas: "label-area"
+   "dropdown-area";
+   gap:var(--gap);
+   padding:var(--padding);
+   border-bottom:solid 1px rgb(175, 175, 175);
+}
+.label-area
+{
+    grid-area: label-area;
+    font-size: calc(var(--fontsize)*.8);
+    padding-left:calc(var(--padding)*.6);
+}
+.dropdown-area
+{
+    grid-area: dropdown-area;
+    font-size: calc(var(--fontsize)*1);
+    padding-top:calc(var(--padding));
+    padding-bottom:calc(var(--padding));
+}
+
+.classcard.active {
+  color: #007bff;
+  border: 2px solid #007bff;
+  background-color: #e6f0ff;
+}
+
+.classlist-area
+{
+   grid-area: classlist-area; 
+   display:flex;
+   flex-wrap: wrap;
+   gap:var(--gap);
+   padding:var(--padding);
+   justify-content: center;
+   align-items: center;
+   border-bottom:solid 1px rgb(175, 175, 175);
+}
+.classdetails-area
+{
+   grid-area: classdetails-area; 
+   gap:var(--gap);
+   padding:var(--padding);
+   border-bottom:solid 1px rgb(175, 175, 175);
+   text-transform: uppercase;
+}
+.studentlist-area
+{
+   grid-area: studentlist-area; 
+   /*dummy colors;just to view*/
+   display: flex;
+   flex-direction: column;
+   justify-content: center;
+   align-items: center;
+   gap:var(--gap);
+   padding:var(--padding);
+   border-bottom:solid 1px rgb(175, 175, 175);
+}
+
+.btnlogout
+{
+    font-family: 'Roboto Condensed', sans-serif;
+    font-size: var(--fontsize);
+    width:5em;
+    padding:var(--padding);
+    background-color: rgb(253, 71, 71);
+    color:white;
+    border:solid 1px rgb(253, 71, 71);
+    border-radius:.1em;
+}
+.session-title
+{
+    /* font: var(--brand-font); */
+    font-size: calc(var(--fontsize)*2.6);
+    font-weight: 600;
+}
+.ddlclass
+{
+    width:100%;
+    outline: none;
+    border:none;
+    background-color: transparent;
+    border-bottom:solid 1px blue;   
+}
+.classcard
+{
+    font-size: calc(var(--fontsize)*1);
+    width:4.5em;
+    height: 4.5em;
+    border-radius: .2em;
+    background-color: rgb(0, 145, 255);
+    color:white;
+    display:flex;
+    justify-content: center;
+    align-items: center;
+}
+.classcard:hover{
+    background-color: rgb(226, 43, 174);
+    color:white;
+    animation:tilt 500ms linear;
+}
+@keyframes tilt {
+    0%{transform: rotate(0deg);}
+    15%{transform: rotate(-30deg);}
+    30%{transform: rotate(0deg);}
+    45%{transform: rotate(25deg);}
+    60%{transform: rotate(0deg);}
+    70%{transform: rotate(-20deg);}
+    80%{transform: rotate(0deg);}
+    90%{transform: rotate(10deg);}
+   100%{transform: rotate(0deg);}
+}
+
+.classdetails
+{
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 2fr 1fr;
+    grid-template-areas:
+    "title-area title-area"
+    "code-area ondate-area" ;
+    gap:var(--gap);
+    font-size: var(--fontsize);
+}
+.title-area
+{
+    grid-area: title-area;
+    display: flex;
+    justify-content: start;
+    align-items: center;
+}
+.code-area
+{
+    grid-area: code-area;
+    display: flex;
+    justify-content: start;
+    align-items: center;
+}
+.ondate-area
+{
+    grid-area: ondate-area;
+    display: flex;
+    justify-content: end;
+    align-items: center;
+}
+.ondate-area >input
+{
+    font-size: var(--fontsize);
+    background-color: transparent;
+    border:none;
+    border-bottom:solid 1px blue;
+    outline: none;
+}
+.studenttlist
+{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width:100%;
+}
+.studenttlist >label{
+    font-size: calc(var(--fontsize)*.8);
+}
+
+.studentdetails
+{
+    display:grid;
+    grid-template-columns: .25fr 1.5fr .4fr;
+    grid-template-rows: 1fr  1fr;
+    grid-template-areas: 
+    "slno-area rollno-area checkbox-area"
+    "name-area name-area checkbox-area"
+    ;
+    gap:var(--gap);
+    width:100%;
+    font-size: var(--fontsize);
+    padding-top:calc(var(--padding)*1.5);
+    padding-bottom:calc(var(--padding)*1.5);
+    border-bottom:solid 1px rgb(175, 175, 175);
+    transition: all 300ms;
+    text-transform: uppercase;
+}
+.studentdetails:hover
+{
+background-color: rgb(0, 106, 255);
+color:white;
+}
+.reportsection
+{
+    width:100%;
+    font-size: var(--fontsize);
+    padding-top:calc(var(--padding)*1.5);
+    padding-bottom:calc(var(--padding)*1.5); 
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+
+/* loading animator */
+
+/* HTML: <div class="loader"></div> */
+/* .loader {
+  width: 50px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 8px solid;
+  border-color: #000 #0000;
+  animation: l1 1s infinite;
+}
+@keyframes l1 {to{transform: rotate(.5turn)}} */
+
+
+.fullscreen-loader-overlay {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  
+  position: fixed;
+  top: 0; left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(0,0,0,0.3);
+  z-index: 9999;
+
+  visibility: hidden;
+  opacity: 0;
+  transition: opacity 0.3s ease; /* smooth fade */
+}
+
+.fullscreen-loader-overlay.active {
+  visibility: visible;
+  opacity: 1;
+}
+
+
+
+.fullscreen-loader {
+  width: 50px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 8px solid;
+  border-color: #000 #0000;
+  animation: l1 1s infinite linear;
+}
+
+@keyframes l1 { 
+  to { transform: rotate(.5turn); } 
+}
+
+
+
+
+/* HTML: <div class="loader"></div> */
+.loader {
+  --c1:#673b14;
+  --c2:#f8b13b;
+  width: 40px;
+  height: 80px;
+  border-top: 4px solid var(--c1);
+  border-bottom: 4px solid var(--c1);
+  background: linear-gradient(90deg, var(--c1) 2px, var(--c2) 0 5px,var(--c1) 0) 50%/7px 8px no-repeat;
+  display: grid;
+  overflow: hidden;
+  animation: l5-0 2s infinite linear;
+}
+.loader::before,
+.loader::after {
+  content: "";
+  grid-area: 1/1;
+  width: 75%;
+  height: calc(50% - 4px);
+  margin: 0 auto;
+  border: 2px solid var(--c1);
+  border-top: 0;
+  box-sizing: content-box;
+  border-radius: 0 0 40% 40%;
+  -webkit-mask: 
+    linear-gradient(#000 0 0) bottom/4px 2px no-repeat,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: destination-out;
+          mask-composite: exclude;
+  background: 
+    linear-gradient(var(--d,0deg),var(--c2) 50%,#0000 0) bottom /100% 205%,
+    linear-gradient(var(--c2) 0 0) center/0 100%;
+  background-repeat: no-repeat;
+  animation: inherit;
+  animation-name: l5-1;
+}
+.loader::after {
+  transform-origin: 50% calc(100% + 2px);
+  transform: scaleY(-1);
+  --s:3px;
+  --d:180deg;
+}
+@keyframes l5-0 {
+  80%  {transform: rotate(0)}
+  100% {transform: rotate(0.5turn)}
+}
+@keyframes l5-1 {
+  10%,70%  {background-size:100% 205%,var(--s,0) 100%}
+  70%,100% {background-position: top,center}
+}
+
+
+
+
+
+
+
+
+#btnReport
+{
+  width:6rem;
+  padding:var(--padding);
+  background-color: pink;
+  border: solid 1px rgb(218, 11, 45);
+  border-radius: .2rem;
+}
+
+.checkbox-area
+{
+    display: flex;
+    justify-content: end;
+    align-items: center;
+    margin-right: 10px;
+}
+.checkbox-area >input
+{
+    font-size: var(--fontsize);
+    width: 1.5em;
+    height: 1.5em;
+}
+
+
+.slno-area
+{
+    grid-area: slno-area;
+    margin-left: 10px;
+}
+.rollno-area
+{
+    grid-area: rollno-area;
+}
+.name-area
+{
+    grid-area: name-area;
+}
+.checkbox-area
+{
+    grid-area: checkbox-area;
+}
+.absentcolor
+{
+   background-color: rgb(212, 69, 98);
+}
+.presentcolor
+{
+    background-color: rgb(69, 212, 117);
+}
+
+
+
+@media only screen and (min-width:600px) {
+    *{
+        
+        --fontsize:.9rem;/*for screen less than 767 > 600*/
+    }
+}
+/*if the screen size is larger than 600px*/
+@media only screen and (min-width:769px) {
+    *{
+        
+        --fontsize:1rem;/*for screen  > 767*/
+    }
+    .session-area
+    {
+    grid-template-columns: .5fr .5fr 1fr .5fr;
+    grid-template-rows: 1fr;
+    grid-template-areas: "... label-area dropdown-area ...";   
+    }
+    .label-area
+    {
+       display: flex;
+       justify-content: end;
+       align-items: center;
+       padding-left:calc(var(--var)*1);
+    }
+    .classdetails
+    {
+        grid-template-columns: 1fr 3fr 1fr;
+        grid-template-rows: 1fr;
+        grid-template-areas:
+        "code-area title-area ondate-area";
+        padding-bottom:calc(var(--padding)*1);
+        padding-top:calc(var(--padding)*1);
+    }
+
+    .studentdetails
+    {
+        display:grid;
+        grid-template-columns: 1fr 2fr 3fr 1fr;
+        grid-template-rows: 1fr;
+        grid-template-areas: 
+        "slno-area rollno-area name-area checkbox-area";
+       /*removed properties,it means they are the same settings*/
+    }
+    .studentdetails>*
+    {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+}
+
+@media (max-width: 768px) {
+    .brand-name{
+        font-size: 28px;
+        font-weight: 700;
+    }
+
+    .logo{
+        height: 60px;
+    }
+
+    .studentdetails
+    {
+        display:grid;
+        grid-template-columns: 1fr 3fr 5fr 2fr;
+        grid-template-rows: 1fr;
+        grid-template-areas: 
+        "slno-area rollno-area name-area checkbox-area"
+        /* "name-area name-area checkbox-area" */
+        ;
+        gap:var(--gap);
+        width:100%;
+        font-size: var(--fontsize);
+        padding-top:calc(var(--padding)*1.5);
+        padding-bottom:calc(var(--padding)*1.5);
+        border-bottom:solid 1px rgb(175, 175, 175);
+        transition: all 300ms;
+        text-transform: uppercase;
+    }
+}

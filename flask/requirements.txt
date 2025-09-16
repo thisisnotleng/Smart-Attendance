@@ -1,0 +1,8 @@
+Flask
+gspread
+oauth2client
+google-api-python-client
+requests
+python-dotenv
+PyMySQL
+python-telegram-bot

@@ -1,0 +1,163 @@
+/* registration.css */
+
+/* Header styles copied from home.css */
+/* @font-face {
+    font-family: 'Kh BL LazySmooth';
+    src: url('/fonts/Kh\ BL\ LazySmooth\ Regular.ttf') format('truetype');
+    font-weight: normal;
+    font-style: normal;
+} */
+
+
+.staatliches-regular {
+  font-family: "Staatliches", sans-serif;
+  font-weight: 400;
+  font-style: normal;
+}
+
+:root {
+  --brand-font: "Kantumruy Pro", sans-serif;
+  --brand-color: black;
+}
+
+
+header {
+    display: flex;
+    align-items: center;
+    padding: 20px;
+    border-bottom: 1px solid #ddd;
+}
+
+.logo img {
+    height: 80px;
+    margin-right: 20px;
+}
+
+.brand-name {
+    font-family: var(--brand-font);
+    font-size: 2.5em;
+    font-weight: 600;
+}
+
+#stuREGTitle {
+    font-family: 'Staatliches', sans-serif;
+    font-size: 36px;
+    font-style: bold;
+    font-weight: normal;
+}
+/* Body styles */
+body {
+    margin: 0;
+    background-color: white; /* Optional background color */
+    font-family: sans-serif;
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+}
+
+/* Main content area, centering only the form */
+main {
+    flex-grow: 1; /* This allows the main content area to take up the remaining space */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+/* Form container styles for registration page */
+.form-container {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 30px;
+    background-color: #f9f9f9;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    width: 80%;
+    max-width: 600px;
+}
+
+.form-container h2 {
+    font-size: 2em;
+    font-weight: bold;
+    margin-bottom: 20px;
+}
+
+.input-group {
+    margin-bottom: 15px;
+    width: 100%;
+}
+
+.input-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 1.2em;
+    color: #333;
+}
+
+.input-group input,
+.input-group select {
+    width: 100%;
+    padding: 10px;
+    font-size: 1em;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    box-sizing: border-box;
+}
+
+.input-group button {
+    padding: 10px 20px;
+    font-size: 1.2em;
+    background-color: #007bff;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    width: 100%;
+}
+
+.input-group button:hover {
+    background-color: #0056b3;
+}
+
+/* Footer styles */
+footer {
+    padding: 20px;
+    display: flex;
+    justify-content: flex-end;
+    border-top: 1px solid #ddd;
+}
+
+.faculty-info {
+    display: flex;
+    justify-content: flex-end;
+}
+
+.faculty-box {
+    border: 1px solid rgba(0, 0, 0, 0.2);
+    padding: 10px;
+    border-radius: 5px;
+    display: flex;
+    align-items: center;
+}
+
+.faculty-box p {
+    margin-right: 10px;
+}
+
+.faculty-box i {
+    font-size: 1.2em;
+}
+
+
+@media (max-width: 768px) {
+    .brand-name{
+        font-size: 28px;
+        font-weight: 700;
+    }
+
+    .logo img{
+        height: 60px;
+    }
+}
